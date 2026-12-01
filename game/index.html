@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwild — Survive the Long Night</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game-canvas" width="1280" height="800"></canvas>
+
+  <div id="hud" class="hud">
+    <div class="hud-top">
+      <div class="vitals">
+        <div class="bar-row">
+          <span class="bar-icon">♥</span>
+          <div class="bar health"><div id="health-fill" class="fill"></div></div>
+          <span id="health-text" class="bar-text">100 / 100</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-icon">◐</span>
+          <div class="bar hunger"><div id="hunger-fill" class="fill"></div></div>
+          <span id="hunger-text" class="bar-text">100 / 100</span>
+        </div>
+      </div>
+      <div class="clock">
+        <div id="day-label">Day 1</div>
+        <div id="clock-label">Day 06:00</div>
+      </div>
+      <div id="score-label" class="score">Score 0</div>
+    </div>
+
+    <div id="craft-panel" class="craft-panel">
+      <div class="panel-title">Craft &amp; Build</div>
+      <button data-recipe="campfire" class="craft-btn">
+        <span class="craft-name">🔥 Campfire</span>
+        <span class="cost"></span>
+        <span class="blurb">Light, warmth, cook meat</span>
+      </button>
+      <button data-recipe="shelter" class="craft-btn">
+        <span class="craft-name">⛺ Shelter</span>
+        <span class="cost"></span>
+        <span class="blurb">Sleep through the night</span>
+      </button>
+      <button data-recipe="torch" class="craft-btn">
+        <span class="craft-name">🕯 Torch</span>
+        <span class="cost"></span>
+        <span class="blurb">Wider light at night</span>
+      </button>
+      <button data-recipe="stoneAxe" class="craft-btn">
+        <span class="craft-name">🪓 Stone Axe</span>
+        <span class="cost"></span>
+        <span class="blurb">Gather 2× as fast</span>
+      </button>
+      <div class="craft-hint">Q — campfire · E — use · 1-4 — eat</div>
+    </div>
+
+    <div id="inventory" class="inventory">
+      <div class="inv-slot" data-eat="berry" title="Berries — click or press 1 to eat (+12 hunger)"><span class="inv-icon">🫐</span><span class="inv-name">Berry</span><span id="inv-berry" class="inv-count">0</span></div>
+      <div class="inv-slot" data-eat="mushroom" title="Mushroom — click or press 2 to eat (+9 hunger)"><span class="inv-icon">🍄</span><span class="inv-name">Shroom</span><span id="inv-mushroom" class="inv-count">0</span></div>
+      <div class="inv-slot"><span class="inv-icon">🪵</span><span class="inv-name">Wood</span><span id="inv-wood" class="inv-count">0</span></div>
+      <div class="inv-slot"><span class="inv-icon">🪨</span><span class="inv-name">Stone</span><span id="inv-stone" class="inv-count">0</span></div>
+      <div class="inv-slot" data-eat="meat" title="Raw meat — click or press 3 to eat (+14 hunger)"><span class="inv-icon">🥩</span><span class="inv-name">Meat</span><span id="inv-meat" class="inv-count">0</span></div>
+      <div class="inv-slot" data-eat="cookedMeat" title="Cooked meat — click or press 4 to eat (+42 hunger)"><span class="inv-icon">🍖</span><span class="inv-name">Cooked</span><span id="inv-cooked" class="inv-count">0</span></div>
+      <div id="axe-badge" class="inv-badge hidden" title="Stone Axe — gather 2× as fast">🪓 Axe</div>
+      <div id="torch-badge" class="inv-badge"></div>
+    </div>
+
+    <div id="context-prompt" class="context-prompt"></div>
+    <div id="toast" class="toast"></div>
+    <div class="controls-hint">WASD move · Click to chop / fight · E use · Q campfire · 1-4 eat</div>
+  </div>
+
+  <div id="title-screen" class="overlay">
+    <div class="overlay-card">
+      <h1>EMBERWILD</h1>
+      <p class="tagline">Survive the long night.</p>
+      <p class="intro">You wake on a wild island with nothing but an axe and an empty stomach.
+        Chop wood, crack stone, pick berries — and before dark, raise a fire.
+        Wolves hunt when the sun goes down, and hunger never sleeps.</p>
+      <ul class="howto">
+        <li><b>WASD / arrows</b> — move</li>
+        <li><b>Click</b> — chop trees &amp; rocks, pick berries, fight wolves</li>
+        <li><b>Q</b> — build a campfire · <b>E</b> — cook &amp; sleep</li>
+        <li><b>1–4</b> — eat from your pack</li>
+      </ul>
+      <button id="start-button" class="big-button">Begin the first day</button>
+      <p class="goal">How many dawns can you see?</p>
+    </div>
+  </div>
+
+  <div id="gameover-screen" class="overlay hidden">
+    <div class="overlay-card">
+      <h1 id="gameover-title">The wild claims another</h1>
+      <p id="gameover-reason" class="tagline"></p>
+      <div id="gameover-stats" class="stats"></div>
+      <button id="restart-button" class="big-button">Try again — a new dawn</button>
+      <p class="goal">Press R or click to start over.</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
